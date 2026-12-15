@@ -86,7 +86,7 @@ exports.login= async(req,res)=>{
         const token=jwt.sign(payload,process.env.JWT_SECRET,{expiresIn:"2h"});
         //user=user.toObject(); to convert mongoose document object ko normal java script object me convert karna ho 
        // or jisse hum token ko user me res ke sath pass kar sakte hai lekin user ko let karna hoga 
-        user.token=token; //token pass in 
+        user.token=token; //token pass in user
         user.password=undefined;
         const options={
             expires:new Date(Date.now() + 3 * 24 * 60*60*1000),
