@@ -7,8 +7,12 @@ exports.Authen_=(req,res,next)=>{
         //hum cookies se bhi token le sakte hai or 
         // hum header se bho token la sakte hai or req ki body 
         // se bhi token le sakte hai
-          const token=req.body.token;
-          if(!token){
+        console.log("cookies",req.cookies.token);
+        console.log("body",req.body?.token);
+        console.log("headers",req.header("Authorization"));
+          const token=req.body?.token || req.cookies.token || req.headers.authorization.split(" ")[1];
+          // or we use req.header("Authorization").replace("Bearer ","");
+          if(!token || token==undefined){
             return res.status(401).json({
                 success:false,
                 message:"Token is missing"
@@ -17,7 +21,7 @@ exports.Authen_=(req,res,next)=>{
             //verify the token using verify method
            try{ 
              const decode=jwt.verify(token,process.env.JWT_SECRET);
-             console.log(decode);
+             console.log(decode); //decode matlab payod hi nikala hai ek type se dhekhe to
             //req. me sore take isadmin ya isstudent me check kar sake permission allowed hai ki ni 
             // decode me role rheta isliye
              req.user=decode;

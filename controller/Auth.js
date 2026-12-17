@@ -93,7 +93,7 @@ exports.login= async(req,res)=>{
             httpOnly:true,
         }
         // cookies create in browser
-        res.cookie("cookie_s",token,options).status(200).json({
+        res.cookie("token",token,options).status(200).json({
             success:true,
             token,
             user,
