@@ -19,5 +19,5 @@ app.use("/api/v1",userrt);
 
 //activate
 app.listen(PORT,(req,res)=>{
-    console.log("db connection started at 4000");
+    console.log("server started at 4000");
 });
